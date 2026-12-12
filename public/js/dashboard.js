@@ -81,92 +81,149 @@ async function loadDashboard(){
         document.getElementById('active-goals').textContent =
             activeGoals.length;
 
-        // display tasks
+        // DISPLAY TASKS
         const taskList = document.getElementById('task-list');
         taskList.replaceChildren();
 
         tasks.forEach(task => {
             const item = document.createElement('div');
+            item.classList.add('task-item');
 
-            const title = document.createElement('span');
-            title.textContent = 
-                `${task.title} - ${task.completed ? 'Completed' : 'Pending'}`;
+            // task tilte and status
+            const title = document.createElement('h3');
+            title.textContent = task.title;
 
-                //edit button
-                const editButton = document.createElement('button');
-                editButton.textContent = 'Edit';
+            const status = document.createElement('span');
+            status.textContent = task.completed ? 'Completed' : 'Pending';
+            status.classList.add('task-status');
 
-                editButton.addEventListener('click', () => {
-                    editTask(task);
-                });
+            // task description
+            const description = document.createElement('p');
+            description.textContent = task.description || 'No description provided';
 
-                //complete button
-                const completeButton = document.createElement('button');
-                completeButton.textContent = task.completed ? 'Mark Pending' : 'Complete';
+            // due date
+            const dueDate = document.createElement('p');
 
-                completeButton.addEventListener('click', () =>{
-                    toggleTaskCompletion(task);
-                });
-                
-                // delete button
-                const deleteButton = document.createElement('button');
-                deleteButton.textContent = 'Delete';
+            if (task.dueDate) {
+                dueDate.textContent = `Due: ${new Date(task.dueDate).toLocaleDateString()}`;
+            } else {
+                dueDate.textContent = 'No due date';
+            }
 
-                deleteButton.addEventListener('click', () => {
-                    deleteTask(task._id);
-                });
+            //edit button
+            const editButton = document.createElement('button');
+            editButton.textContent = 'Edit';
+            editButton.addEventListener('click', () => {editTask(task);});
 
-                item.appendChild(title);
-                item.appendChild(editButton);
-                item.appendChild(completeButton);
-                item.appendChild(deleteButton);
+            //complete button
+            const completeButton = document.createElement('button');
+            completeButton.textContent = task.completed ? 'Mark Pending' : 'Complete';
+            completeButton.addEventListener('click', () =>{toggleTaskCompletion(task);});
+            
+            // delete button
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Delete';
+            deleteButton.addEventListener('click', () => {deleteTask(task._id);});
 
-                taskList.appendChild(item);
+            item.append(title, status, description, dueDate);
+            item.append(editButton, completeButton, deleteButton);
+
+            taskList.appendChild(item);
         });
 
-        // display time entries
+        //DISPLAY TIME ENTRIES
         const timeList = document.getElementById('time-entry-list');
         timeList.replaceChildren();
 
         timeEntries.forEach(entry => {
             const task = tasks.find(t => t._id === entry.task);
             const item = document.createElement('div');
+            item.classList.add('time-entry-item');
             
-            const description = document.createElement('span');
-            description.textContent = 
-            `${task ? task.title : 'Unkown task'} - ${entry.durationMinutes} minutes`;
+            // related task
+            const taskTitle = document.createElement('h3');
+            taskTitle.textContent = task ? task.title : 'Unknown task';
 
+            // duration
+            const duration = document.createElement('p');
+            duration.textContent = `Duration: ${entry.durationMinutes} minutes`;
+
+            // date
+            const date = document.createElement('p');
+            date.textContent = `Date: ${new Date(entry.date).toLocaleDateString()}`;
+
+            // note
+            const note = document.createElement('p');
+            note.textContent = `Note: ${entry.note || 'No note provided'}`;
+
+            // edit button
             const editButton = document.createElement('button');
             editButton.textContent = 'Edit';
             editButton.addEventListener('click', () => editTimeEntry(entry));
 
+            // delete button
             const deleteButton = document.createElement('button');
             deleteButton.textContent = 'Delete';
             deleteButton.addEventListener('click', () => deleteTimeEntry(entry._id));
 
-            item.append(description, editButton, deleteButton);
+            item.append(taskTitle, duration, date, note);
+            item.append(editButton, deleteButton);
+
             timeList.appendChild(item);
         });
 
-        // display goals
+        //DISPLAY GOALS
         const goalList = document.getElementById('goal-list');
         goalList.replaceChildren();
 
         goals.forEach(goal => {
             const item = document.createElement('div');
+            item.classList.add('goal-item');
 
-            const description = document.createElement('span');
-            description.textContent = `${goal.title} - ${goal.targetMinutes} minutes (${goal.period})`;
+            // goal title
+            const title = document.createElement('h3');
+            title.textContent = goal.title;
 
+            // description
+            const description = document.createElement('p');
+            description.textContent = goal.description || 'No description provided';
+
+            // target
+            const target = document.createElement('p');
+            target.textContent = `Target: ${goal.targetMinutes} minutes`;
+
+            // period
+            const period = document.createElement('p');
+            period.textContent = `Period: ${goal.period}`;
+
+            // start date
+            const startDate = document.createElement('p');
+            startDate.textContent = `Start: ${new Date(goal.startDate).toLocaleDateString()}`;
+
+            // end date
+            const endDate = document.createElement('p');
+            endDate.textContent = `End: ${new Date(goal.endDate).toLocaleDateString()}`;
+
+            // edit button
             const editButton = document.createElement('button');
             editButton.textContent = 'Edit';
             editButton.addEventListener('click', () => editGoal(goal));
-
+            
+            // delete button
             const deleteButton = document.createElement('button');
             deleteButton.textContent = 'Delete';
             deleteButton.addEventListener('click', () => deleteGoal(goal._id));
 
-            item.append(description, editButton, deleteButton);
+            item.append(
+                title,
+                description,
+                target,
+                period,
+                startDate,
+                endDate,
+                editButton,
+                deleteButton
+            );
             goalList.appendChild(item);
         })
 

@@ -23,7 +23,10 @@ body{
     flex-shrink: 0;
     background-color: #1e293b;
     color: white;
-    padding: 30px 20px
+    padding: 30px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
 }
 
 .sidebar h2{
@@ -274,4 +277,44 @@ button:hover{
     .main-content{
         padding: 20px;
     }
+}
+
+
+/* TASK, TIME ENTRY AND GOAL CARDS */
+
+#task-list .task-item,
+#time-entry-list .time-entry-item,
+#goal-list .goal-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#task-list .task-item h3,
+#time-entry-list .time-entry-item h3,
+#goal-list .goal-item h3 {
+    width: 100%;
+    font-size: 18px;
+    color: #1e293b;
+}
+
+#task-list .task-item p,
+#time-entry-list .time-entry-item p,
+#goal-list .goal-item p {
+    width: 100%;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* TASK STATUS */
+#task-list .task-status {
+    font-size: 12px;
+    font-weight: bold;
+    color: #2563eb;
 }
