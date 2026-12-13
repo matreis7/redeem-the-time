@@ -2,84 +2,68 @@
 
 **Make Every Hour Count.**
 
-RedeemTheTime is a personal time-management and productivity analytics web application developed for the Web Application Development module at the National College of Ireland.
+RedeemTheTime is a personal time-management and productivity analytics web application developed as an individual project for the Web Application Development module at the National College of Ireland.
 
-The application provides a central dashboard where users can organise tasks, record time spent on activities, establish productivity goals and visualise their time usage. It uses a Node.js and Express backend, MongoDB for data persistence and Chart.js for data visualisation.
+The application provides a dashboard for organising tasks, recording time spent on activities, setting productivity goals and reviewing time usage through a chart.
+
+## Live Application
+
+**[Open RedeemTheTime](https://redeem-the-time.onrender.com)**
+
+The application is hosted on Render and uses MongoDB Atlas for cloud database storage. The free hosting instance may take a little time to respond after a period of inactivity.
 
 ## Features
 
 ### Dashboard
-- View a summary of daily time tracked.
-- Monitor the number of completed tasks.
-- View currently active goals.
-- Analyse time spent on tasks through a productivity chart.
+- View the total time recorded today.
+- Monitor completed tasks.
+- View active goals.
+- Visualise time recorded against tasks using a productivity chart.
 
 ### Task Management
-- Create tasks with titles, descriptions and due dates.
+- Create tasks with a title, description and due date.
 - View and edit existing tasks.
 - Mark tasks as completed or pending.
 - Delete tasks.
 
 ### Time Tracking
-- Record time spent on individual tasks.
+- Record time spent on a selected task.
 - Add notes to time entries.
-- Edit and delete recorded entries.
-- View recorded time through the dashboard.
+- View, edit and delete recorded time entries.
 
 ### Goal Management
 - Create productivity goals.
-- Set target minutes and choose daily, weekly or monthly periods.
-- Define start and end dates.
-- Edit and delete goals.
-- Monitor active goals on the dashboard.
-
-### Data Management
-- Store application data in MongoDB.
-- Use Mongoose schemas to structure and validate data.
-- Perform CRUD operations through Express routes.
-- Communicate between the frontend and backend using the Fetch API.
+- Set a target duration in minutes.
+- Choose a daily, weekly or monthly period.
+- Set start and end dates.
+- View, edit and delete goals.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Application structure |
-| CSS3 | Layout, styling and responsive design |
-| JavaScript | Frontend functionality and interactions |
-| Node.js | Server-side JavaScript runtime |
-| Express.js | Backend framework and API routing |
+| CSS3 | Layout and styling |
+| JavaScript | Frontend functionality |
+| Node.js | Server-side JavaScript |
+| Express.js | Backend and API routes |
 | EJS | Dynamic page rendering |
-| MongoDB | Persistent data storage |
-| Mongoose | Database schemas, validation and operations |
-| Fetch API | Communication between frontend and backend |
-| Chart.js | Productivity data visualisation |
+| MongoDB Atlas | Cloud database |
+| Mongoose | Database models and validation |
+| Fetch API | Frontend-backend communication |
+| Chart.js | Data visualisation |
+| Render | Application hosting |
 
 ## Project Structure
 
 ```text
 RedeemTheTime/
 ├── models/
-│   ├── Category.js
-│   ├── Goal.js
-│   ├── Task.js
-│   └── TimeEntry.js
-│
 ├── routes/
-│   ├── categoryRoutes.js
-│   ├── goalRoutes.js
-│   ├── taskRoutes.js
-│   └── timeEntryRoutes.js
-│
 ├── public/
 │   ├── css/
-│   │   └── style.css
 │   └── js/
-│       └── dashboard.js
-│
 ├── views/
-│   └── index.ejs
-│
-├── .env
 ├── .gitignore
 ├── app.js
 ├── package.json
@@ -87,15 +71,12 @@ RedeemTheTime/
 └── README.md
 ```
 
-## Installation and Setup
+## Run Locally
 
 ### Requirements
-
-Before running the application, make sure you have installed:
-
-- [Node.js](https://nodejs.org/)
-- npm (included with Node.js)
-- [MongoDB Community Server](https://www.mongodb.com/try/download/community)
+- Node.js
+- npm
+- MongoDB Community Server or MongoDB Atlas
 - Git
 
 ### 1. Clone the repository
@@ -113,22 +94,18 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root directory:
+Create a `.env` file in the project root:
 
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/redeemthetime
 PORT=3000
 ```
 
-The application uses these environment variables to connect to the local MongoDB database and configure the server port.
+For MongoDB Atlas, use your Atlas connection string as the value of `MONGO_URI`.
 
-**Important:** Do not upload your `.env` file to GitHub. It is excluded through `.gitignore`.
+**Security:** Never commit your `.env` file or publish database credentials.
 
-### 4. Start MongoDB
-
-Make sure your local MongoDB Community Server service is running.
-
-### 5. Run the application
+### 4. Start the application
 
 For development:
 
@@ -136,30 +113,41 @@ For development:
 npm run dev
 ```
 
-Alternatively:
+Or:
 
 ```bash
 npm start
 ```
 
-### 6. Open the application
+### 5. Open the application
 
-Visit the following address in your browser:
+Visit:
 
 ```text
 http://localhost:3000
 ```
 
+## Deployment
+
+The live application is deployed on Render and connects to MongoDB Atlas.
+
+The Render service uses these environment variables:
+
+- `MONGO_URI` — MongoDB Atlas connection string.
+- `NODE_ENV` — set to `production`.
+
+The application uses the hosting environment's assigned port, with a local fallback for development.
+
 ## Database and Data Operations
 
-The application uses MongoDB to persist tasks, time entries, goals and categories.
+MongoDB stores the application's tasks, time entries, goals and categories. Mongoose models describe the data fields and validation rules. Express routes handle create, read, update and delete (CRUD) requests.
 
-Mongoose models define the structure of the stored data and apply validation rules. Express routes handle requests to create, retrieve, update and delete records.
-
-The frontend uses asynchronous Fetch API requests to communicate with these backend routes and refresh dashboard information.
+The frontend uses asynchronous Fetch API requests to communicate with the backend and refresh dashboard information.
 
 ## Academic Context
 
-This project was developed as an individual continuous assessment for the Web Application Development module at the National College of Ireland.
+This application was developed as an individual project for the Web Application Development module at the National College of Ireland.
 
-**Repository:** https://github.com/matreis7/Rede
+**GitHub repository:** https://github.com/matreis7/Redeem-the-time
+
+**Live application:** https://redeem-the-time.onrender.com
